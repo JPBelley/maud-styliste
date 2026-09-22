@@ -1,0 +1,22 @@
+# dépendances et artefacts de build
+node_modules/
+.next/
+out/
+next-env.d.ts
+site/
+
+# système
+.DS_Store
+
+
+
+maudstyliste.ca_.jpg
+maudstyliste.ca_certificats-cadeaux_.jpg
+maudstyliste.ca_contact_.jpg
+maudstyliste.ca_menu-open.jpg
+maudstyliste.ca_mes-services_.jpg
+maudstyliste.ca_portfolio_analyse-et-tri-de-la-garde-robe_.jpg
+maudstyliste.ca_portfolio_forfait-combo_.jpg
+maudstyliste.ca_portfolio_profil-de-style_.jpg
+maudstyliste.ca_portfolio_shopping-accompagne_.jpg
+maudstyliste.ca_portfolio_shopping-cle-en-main_.jpg

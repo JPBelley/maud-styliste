@@ -1,0 +1,313 @@
+/* ==========================================================================
+   Maud — styliste personnelle
+   Habillage v1 : reproduction du site d'origine.
+   Les familles sont injectées par next/font (voir app/layout.tsx).
+   ========================================================================== */
+
+:root{
+  --peach:#ffeae0;
+  --grey-panel:#e1e1e1;
+  --grey-soft:#f7f7f7;
+  --ink:#1c1c1c;
+  --body:#3a3a3a;
+  --line:#dcdcdc;
+  --header-h:90px;
+
+  --sans:var(--font-lato),-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --script:var(--font-script),cursive;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.75;
+  color:var(--body);
+  background:#fff;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit;text-decoration:none}
+
+.wrap{max-width:1140px;margin:0 auto;padding:0 30px}
+
+/* ---------- header ---------- */
+.site-header{
+  position:absolute;top:0;left:0;right:0;z-index:40;
+  height:var(--header-h);
+  display:flex;align-items:center;
+  background:#fff;
+}
+.site-header.is-transparent{background:transparent}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;width:100%}
+.logo img{height:74px;width:auto}
+
+.nav-toggle{
+  width:34px;height:34px;border:0;background:none;padding:0;cursor:pointer;
+  display:flex;flex-direction:column;justify-content:center;gap:6px;
+}
+.nav-toggle span{display:block;height:3px;background:#1c1c1c;border-radius:1px}
+
+/* ---------- menu coulissant ---------- */
+.main-nav{
+  position:fixed;top:0;right:0;z-index:60;
+  width:300px;
+  background:#4a4a4a;
+  padding:70px 0 30px;
+  transform:translateX(100%);
+  transition:transform .35s ease;
+}
+.main-nav.is-open{transform:translateX(0)}
+.main-nav ul{list-style:none;margin:0;padding:0}
+.main-nav li{border-bottom:1px solid #5c5c5c}
+.main-nav li:first-child{border-top:1px solid #5c5c5c}
+.main-nav a,.main-nav .sub-toggle{
+  display:block;width:100%;padding:14px 30px;
+  border:0;background:none;text-align:left;cursor:pointer;
+  font-family:inherit;color:#e9e9e9;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+}
+.main-nav a:hover,.main-nav .sub-toggle:hover{color:#fff}
+.main-nav .has-sub > .sub-toggle::after{content:'⌄';float:right;font-size:14px;line-height:1;opacity:.8}
+.main-nav .sub{display:none;background:#3f3f3f}
+.main-nav .has-sub.is-open .sub{display:block}
+.main-nav .sub a{padding-left:46px;font-size:10px;color:#c9c9c9}
+.nav-close{
+  position:absolute;top:22px;right:24px;
+  background:none;border:0;color:#ddd;font-size:24px;line-height:1;cursor:pointer;
+}
+.nav-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:50;
+  opacity:0;visibility:hidden;transition:opacity .3s ease;
+}
+.nav-backdrop.is-open{opacity:1;visibility:visible}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:716px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero h1{
+  position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);
+  margin:0;padding:0 30px;text-align:center;
+  font-weight:300;font-size:52px;letter-spacing:.06em;color:#1c1c1c;
+}
+.scroll-dot{
+  position:absolute;left:50%;bottom:44px;transform:translateX(-50%);
+  width:44px;height:44px;border:1px solid rgba(28,28,28,.35);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.scroll-dot::after{
+  content:'';width:9px;height:9px;margin-top:-4px;
+  border-right:1px solid #1c1c1c;border-bottom:1px solid #1c1c1c;
+  transform:rotate(45deg);
+}
+.scroll-dot--flow{position:static;transform:none;margin:50px auto 0}
+
+/* ---------- titres de section ---------- */
+.section{padding:70px 0}
+.section-title{
+  margin:0 0 18px;
+  font-weight:300;font-size:40px;letter-spacing:.09em;color:#1c1c1c;line-height:1.25;
+}
+.section-title--center{text-align:center;font-size:44px}
+.section-sub{
+  text-align:center;margin:0 0 60px;
+  font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#555;
+}
+
+/* ---------- à propos ---------- */
+.apropos .cols{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:start}
+.apropos p{margin:0 0 22px;max-width:520px}
+.signature{font-family:var(--script);font-size:30px;color:#111;margin:44px 0 8px;line-height:1}
+.role{font-size:14px;color:#444;margin:0}
+.apropos figure{margin:0;text-align:center}
+.apropos figure img{margin:0 auto;max-height:700px;width:auto}
+
+/* ---------- tuiles forfaits ---------- */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr)}
+.tile{position:relative;display:block;aspect-ratio:1/1;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.tile:hover img{transform:scale(1.06)}
+.tile::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.18)}
+.tile span{
+  position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-50%);
+  padding:0 14px;text-align:center;
+  color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em;
+  text-shadow:0 1px 3px rgba(0,0,0,.45);
+}
+.tile span::after{
+  content:'';display:block;width:52px;height:2px;background:#fff;margin:10px auto 0;opacity:.9;
+}
+
+/* ---------- lignes image / texte ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr}
+.split > *{min-height:661px}
+.split figure{margin:0}
+.split figure img{width:100%;height:100%;object-fit:cover}
+.split .panel{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:70px 90px;background:var(--grey-panel);
+}
+.split .panel--soft{background:var(--grey-soft)}
+.split .panel h3{
+  margin:0 0 26px;
+  font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:#1c1c1c;text-align:center;line-height:1.9;
+}
+.split .panel h3.plain{text-align:center;letter-spacing:0;text-transform:none;font-size:15px}
+.split .panel p{margin:0 0 16px;font-size:14px}
+.split .panel p.center{text-align:center}
+.split .panel em{font-style:italic}
+.split--flip figure{order:2}
+.split--flip .panel{order:1}
+
+/* ---------- boutons ---------- */
+.btn{
+  display:inline-block;align-self:center;
+  padding:15px 30px;
+  font-family:inherit;font-size:11px;letter-spacing:.22em;
+  border:1px solid #b9b9b9;background:transparent;color:#444;cursor:pointer;
+  transition:background .25s ease,color .25s ease;
+}
+.btn:hover{background:#4a4a4a;border-color:#4a4a4a;color:#fff}
+.btn--fill{background:#eaeaea;border-color:#eaeaea;color:#3a3a3a;font-weight:700;letter-spacing:.1em}
+.btn--fill:hover{background:#4a4a4a;color:#fff}
+.btn--dark{background:#111;border-color:#111;color:#fff;font-weight:700;letter-spacing:.12em}
+.btn--dark:hover{background:#444;border-color:#444}
+.btn--muted{background:#9a9a9a;border-color:#9a9a9a;color:#fff;font-weight:700;letter-spacing:.1em}
+.btn--muted:hover{background:#6f6f6f;border-color:#6f6f6f}
+.btn--block{display:block;text-align:center;align-self:stretch;width:100%}
+.btn .ico{margin-right:10px;vertical-align:-2px}
+
+/* ---------- témoignages ---------- */
+.testimonials{padding:40px 0 80px;text-align:center;background:#fff}
+.slider-nav{display:flex;justify-content:center;gap:14px;margin-bottom:36px}
+.slider-nav button{
+  width:38px;height:38px;border:1px solid var(--line);background:#fff;
+  color:#8a8a8a;font-size:15px;line-height:1;cursor:pointer;
+}
+.slider-nav button:hover{color:#1c1c1c}
+.quote-row{display:flex;align-items:center;justify-content:center;gap:40px;max-width:1000px;margin:0 auto;padding:0 30px}
+.quote-row .mark{font-family:Georgia,serif;font-size:64px;color:#dcdcdc;line-height:1;user-select:none}
+.quote-row .slides{flex:1}
+.quote-row blockquote{margin:0;font-style:italic;font-weight:700;font-size:14px;color:#333}
+
+/* ---------- bandeau de page ---------- */
+.page-banner{padding:56px 0;background:var(--grey-soft)}
+.page-banner--peach{background:var(--peach)}
+.page-banner h1{
+  margin:0;font-weight:300;font-size:22px;letter-spacing:.14em;
+  text-transform:uppercase;color:#1c1c1c;
+}
+.page-banner .wrap{display:flex;align-items:center;justify-content:space-between}
+.crumbs{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#e2e2e2}
+
+/* ---------- citation (mes services) ---------- */
+.pull-quote{padding:26px 0 0}
+.pull-quote .box{display:flex;gap:26px;align-items:center;background:#f2f2f2;padding:26px 40px}
+.pull-quote .mark{font-family:Georgia,serif;font-size:44px;color:#cfcfcf;line-height:1}
+.pull-quote p{margin:0;flex:1;text-align:center;font-weight:700;font-size:17px;color:#1c1c1c;line-height:1.9}
+
+/* ---------- fiche forfait ---------- */
+.forfait{display:grid;grid-template-columns:1fr 1fr;background:var(--grey-soft)}
+.forfait figure{margin:0}
+.forfait figure img{width:100%;height:100%;object-fit:cover}
+.forfait .detail{padding:60px 70px}
+.forfait h1{
+  margin:0 0 40px;text-align:center;
+  font-weight:300;font-size:32px;letter-spacing:.09em;color:#1c1c1c;line-height:1.4;
+}
+.forfait ul{margin:0 0 34px;padding-left:22px}
+.forfait li{margin-bottom:6px;font-size:14px}
+.forfait .meta{text-align:center;margin:0 0 18px;font-size:14px}
+.forfait .price{text-align:center;font-weight:700;color:#1c1c1c;margin:0 0 34px}
+.forfait .cta{display:flex;flex-direction:column;align-items:center;gap:16px}
+.forfait hr{border:0;border-top:1px solid #e0e0e0;margin:46px 0 28px}
+.forfait h2{margin:0 0 10px;font-size:15px;font-weight:700;color:#1c1c1c}
+
+/* ---------- formulaires ---------- */
+.form-section{background:var(--grey-soft)}
+.form-section .split .panel{padding:60px 70px;background:var(--grey-soft);justify-content:flex-start}
+.field{margin-bottom:18px}
+.field > label{display:block;font-weight:700;font-size:13px;color:#1c1c1c;margin-bottom:6px}
+.req{color:#c0392b}
+.field input[type=text],.field input[type=tel],.field input[type=email],.field textarea{
+  width:100%;padding:9px 10px;border:1px solid #c8c8c8;background:#fff;
+  font-family:inherit;font-size:14px;color:#333;
+}
+.field textarea{min-height:150px;resize:vertical}
+.name-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:520px}
+.hint{display:block;margin-top:4px;font-size:11px;color:#666}
+.radio{display:block;font-size:14px;margin:2px 0}
+.radio input{margin-right:8px}
+.half{max-width:250px}
+.two-third{max-width:480px}
+.submit{
+  padding:8px 18px;border:1px solid #b5b5b5;background:#efefef;
+  font-family:inherit;font-size:13px;color:#333;cursor:pointer;
+}
+.submit:hover{background:#e2e2e2}
+
+/* contact — formulaire encadré */
+.contact-form{max-width:712px;margin:79px auto 70px;border:1px solid #1c1c1c}
+.contact-form .row{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #1c1c1c}
+.contact-form input,.contact-form textarea{
+  width:100%;border:0;padding:16px 18px;font-family:inherit;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#555;background:#fff;
+}
+.contact-form .row input + input{border-left:1px solid #1c1c1c}
+.contact-form textarea{min-height:200px;border-bottom:1px solid #1c1c1c;resize:vertical;text-transform:uppercase}
+.contact-form button{
+  width:100%;border:0;background:#fff;padding:16px;cursor:pointer;
+  font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.24em;color:#1c1c1c;
+}
+.contact-form button:hover{background:#1c1c1c;color:#fff}
+.contact-form button:disabled{background:#efefef;color:#888;cursor:progress}
+.contact-coords{text-align:center;letter-spacing:.12em;font-size:14px;color:#1c1c1c;padding-bottom:80px}
+.contact-coords span{display:block}
+
+/* messages de formulaire */
+.form-ok{margin:0;padding:48px 24px;text-align:center;font-size:13px;letter-spacing:.14em;color:#1c1c1c}
+.form-error{margin:14px 0 0;font-size:13px;color:#c0392b}
+.contact-form .form-error{padding:0 18px 16px}
+
+/* ---------- pied de page ---------- */
+.site-footer{background:var(--peach);text-align:center;padding:120px 30px}
+.site-footer .footer-logo{margin:0 auto 34px;width:270px}
+.site-footer address{font-style:normal;letter-spacing:.12em;font-size:14px;color:#1c1c1c;line-height:1.7}
+.socials{display:flex;justify-content:center;gap:14px;margin-top:40px}
+.socials a{
+  width:52px;height:52px;border:1px solid rgba(28,28,28,.18);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:transparent;
+  transition:background .25s ease;
+}
+.socials a:hover{background:rgba(255,255,255,.6)}
+.socials svg{width:18px;height:18px;fill:#1c1c1c}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .hero{height:460px}
+  .hero h1{font-size:32px}
+  .apropos .cols{grid-template-columns:1fr;gap:40px}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+  .split > *{min-height:0}
+  .split figure img{height:340px}
+  .split .panel{padding:50px 30px}
+  .split--flip figure{order:0}
+  .split--flip .panel{order:0}
+  .forfait{grid-template-columns:1fr}
+  .forfait figure img{height:380px}
+  .forfait .detail{padding:44px 26px}
+  .contact-form .row{grid-template-columns:1fr}
+  .contact-form .row input + input{border-left:0;border-top:1px solid #1c1c1c}
+  .name-grid{grid-template-columns:1fr}
+  .section-title--center{font-size:30px}
+  .site-footer{padding:70px 24px}
+}
+@media(max-width:560px){
+  .tiles{grid-template-columns:1fr}
+  .quote-row{gap:16px}
+  .quote-row .mark{font-size:40px}
+}
