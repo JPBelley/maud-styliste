@@ -2,6 +2,12 @@ export type Bouton = {
   icone: 'cart' | 'point';
   variante: 'btn--dark' | 'btn--muted btn--block';
   label: string;
+  /**
+   * Lien interne. Sans `href`, le bouton ouvre un courriel de réservation
+   * vers l'adresse de `lib/site.ts`, avec `sujet` en objet.
+   */
+  href?: string;
+  sujet?: string;
 };
 
 export type Forfait = {
@@ -33,7 +39,7 @@ export const forfaits: Forfait[] = [
     ],
     metas: ['*Groupe de 4 personnes et plus (75$/pers)', 'Durée : 1H00'],
     prix: 'Prix : 100$',
-    boutons: [{ icone: 'cart', variante: 'btn--dark', label: 'Réservez Profil de Style' }],
+    boutons: [{ icone: 'cart', variante: 'btn--dark', label: 'Réservez Profil de Style', sujet: 'Réservation — Profil de style' }],
     addendum: {
       titre: 'Forfait à la minute :',
       points: [
@@ -41,7 +47,12 @@ export const forfaits: Forfait[] = [
         'Bloc de 60 minutes et plus disponible;',
         "Conditionnel à l'achat du forfait <em>Profil de style</em>.",
       ],
-      bouton: { icone: 'cart', variante: 'btn--dark', label: 'Réservez Forfait à la minute' },
+      bouton: {
+        icone: 'cart',
+        variante: 'btn--dark',
+        label: 'Réservez Forfait à la minute',
+        sujet: 'Réservation — Forfait à la minute',
+      },
     },
   },
   {
@@ -60,12 +71,7 @@ export const forfaits: Forfait[] = [
     metas: ['Durée : 3H00'],
     prix: 'Prix : 250$',
     boutons: [
-      { icone: 'cart', variante: 'btn--dark', label: 'Réservez' },
-      {
-        icone: 'point',
-        variante: 'btn--muted btn--block',
-        label: 'Combo du forfait analyse de la garde-robe et magasinage accompagné',
-      },
+      { icone: 'cart', variante: 'btn--dark', label: 'Réservez', sujet: 'Réservation — Analyse et tri de la garde robe' },
     ],
   },
   {
@@ -83,12 +89,7 @@ export const forfaits: Forfait[] = [
     metas: ['Durée : 2H30'],
     prix: 'Prix : 250$',
     boutons: [
-      { icone: 'cart', variante: 'btn--dark', label: 'Réservez' },
-      {
-        icone: 'point',
-        variante: 'btn--muted btn--block',
-        label: 'Combo du forfait analyse de la garde-robe et magasinage accompagné',
-      },
+      { icone: 'cart', variante: 'btn--dark', label: 'Réservez', sujet: 'Réservation — Shopping accompagné' },
     ],
   },
   {
@@ -105,7 +106,7 @@ export const forfaits: Forfait[] = [
     ],
     metas: ['Durée : 3H00'],
     prix: 'Prix : 400$',
-    boutons: [{ icone: 'cart', variante: 'btn--dark', label: 'Réservez' }],
+    boutons: [{ icone: 'cart', variante: 'btn--dark', label: 'Réservez', sujet: 'Réservation — Shopping clé en main' }],
   },
   {
     slug: 'forfait-combo',
@@ -122,7 +123,7 @@ export const forfaits: Forfait[] = [
     ],
     metas: ['Durée : 5H00'],
     prix: 'Prix : 300$',
-    boutons: [{ icone: 'cart', variante: 'btn--dark', label: 'Réservez' }],
+    boutons: [{ icone: 'cart', variante: 'btn--dark', label: 'Réservez', sujet: 'Réservation — Forfait combo' }],
   },
 ];
 

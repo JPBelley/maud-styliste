@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Img from '@/components/Img';
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import { Cart, Point } from '@/components/Icons';
 import { forfaits, getForfait, type Bouton } from '@/lib/forfaits';
+import { mailto } from '@/lib/site';
 
 type Params = { slug: string };
 
@@ -22,10 +24,26 @@ export async function generateMetadata({
   return { title: f.titre, description: `${f.titre} — ${f.metas.join(', ')}. ${f.prix}.` };
 }
 
-function BoutonForfait({ b }: { b: Bouton }) {
-  return (
-    <a className={`btn ${b.variante}`} href="#">
+function BoutonForfait({ b, titre }: { b: Bouton; titre: string }) {
+  const contenu = (
+    <>
       {b.icone === 'cart' ? <Cart /> : <Point />} {b.label}
+    </>
+  );
+
+  // Lien interne vers une autre fiche…
+  if (b.href) {
+    return (
+      <Link className={`btn ${b.variante}`} href={b.href}>
+        {contenu}
+      </Link>
+    );
+  }
+
+  // …sinon on ouvre un courriel de réservation, objet pré-rempli.
+  return (
+    <a className={`btn ${b.variante}`} href={mailto(b.sujet ?? `Réservation — ${titre}`)}>
+      {contenu}
     </a>
   );
 }
@@ -62,7 +80,7 @@ export default async function FicheForfait({ params }: { params: Promise<Params>
 
           <div className="cta">
             {f.boutons.map((b) => (
-              <BoutonForfait key={b.label} b={b} />
+              <BoutonForfait key={b.label} b={b} titre={f.titre} />
             ))}
           </div>
 
@@ -76,7 +94,7 @@ export default async function FicheForfait({ params }: { params: Promise<Params>
                 ))}
               </ul>
               <div className="cta">
-                <BoutonForfait b={f.addendum.bouton} />
+                <BoutonForfait b={f.addendum.bouton} titre={f.titre} />
               </div>
             </>
           ) : null}
