@@ -58,7 +58,7 @@ export const forfaits: Forfait[] = [
       "Liste de recommandations d'achats pour compléter les acquis.",
     ],
     metas: ['Durée : 3H00'],
-    prix: 'Prix : 225$',
+    prix: 'Prix : 250$',
     boutons: [
       { icone: 'cart', variante: 'btn--dark', label: 'Réservez' },
       {
@@ -81,7 +81,7 @@ export const forfaits: Forfait[] = [
       'Trucs et astuces pour avantager votre silhouette tout au long de la séance.',
     ],
     metas: ['Durée : 2H30'],
-    prix: 'Prix : 200$',
+    prix: 'Prix : 250$',
     boutons: [
       { icone: 'cart', variante: 'btn--dark', label: 'Réservez' },
       {
