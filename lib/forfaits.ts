@@ -108,23 +108,6 @@ export const forfaits: Forfait[] = [
     prix: 'Prix : 400$',
     boutons: [{ icone: 'cart', variante: 'btn--dark', label: 'Réservez', sujet: 'Réservation — Shopping clé en main' }],
   },
-  {
-    slug: 'forfait-combo',
-    titre: 'Forfait combo',
-    titreAffiche: 'FORFAIT COMBO',
-    image: '/img/forfait-combo.jpg',
-    alt: 'Rangée de cintres en bois avec vêtements imprimés',
-    points: [
-      'Détermination de vos besoins, vos goûts, vos attentes et votre style de vie;',
-      'Analyse de vos couleurs et de votre morphologie;',
-      "Tri rapide des vêtements et suggestions d'agencements;",
-      'Magasinage et essayage en compagnie de la styliste;',
-      'Trucs et astuces pour avantager votre silhouette tout au long de la séance.',
-    ],
-    metas: ['Durée : 5H00'],
-    prix: 'Prix : 300$',
-    boutons: [{ icone: 'cart', variante: 'btn--dark', label: 'Réservez', sujet: 'Réservation — Forfait combo' }],
-  },
 ];
 
 export const getForfait = (slug: string) => forfaits.find((f) => f.slug === slug);

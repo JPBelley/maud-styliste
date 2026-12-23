@@ -72,10 +72,6 @@ export const servicesBlocks: SplitBlock[] = [
     paragraphes: [
       "Gagner du temps chaque jour en évitant l'éternelle question « Qu'est-ce que je porte aujourd'hui? ». Votre styliste se charge de coordonner vos nouveaux achats à votre garde-robe actuelle. Fini les casse-têtes! Ce service est accessible à toutes les femmes qui désirent obtenir des conseils sur la manière de se vêtir en plus d'être à l'avant-garde des tendances et se sentir unique. Encore une fois, je vous conseille sur les coupes de vêtements, les couleurs ainsi que les accessoires que vous devriez choisir selon l'analyse de votre morphologie ainsi que de votre palette de couleur.",
     ],
-    lien: {
-      label: 'Consultez le forfait Combo Analyse de la garde robe et magasinage',
-      href: '/forfaits/forfait-combo',
-    },
   },
   {
     image: '/img/svc-pile.jpg',
